@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- Координаты веб-проекта (упаковка WAR для Apache Tomcat) -->
+    <groupId>kz.ineu.tsn</groupId>
+    <artifactId>tsn-jsp-servlet-micro</artifactId>
+    <version>2.0.0</version>
+    <packaging>war</packaging>
+
+    <name>TSN_JSP_SERVLET_MICRO</name>
+    <description>Минимальное веб-приложение JSP для Apache Tomcat 9 (Servlet 4.0, JDK 17+)</description>
+
+    <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+        <maven.compiler.release>17</maven.compiler.release>
+        <junit.version>5.14.5</junit.version>
+    </properties>
+
+    <dependencies>
+        <!--
+            Servlet 4.0 API для Apache Tomcat 9 (пакет javax.servlet.*, scope=provided, т.к. реализацию даёт Tomcat).
+            Для перехода на Apache Tomcat 10.1 / 11 замените на jakarta.servlet:jakarta.servlet-api:6.0.0.
+        -->
+        <dependency>
+            <groupId>javax.servlet</groupId>
+            <artifactId>javax.servlet-api</artifactId>
+            <version>4.0.1</version>
+            <scope>provided</scope>
+        </dependency>
+        <!-- Библиотека модульного тестирования JUnit 5 -->
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <version>${junit.version}</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <finalName>TSN_JSP_SERVLET_MICRO</finalName>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.14.1</version>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.5.4</version>
+            </plugin>
+            <!-- Сборка WAR-архива -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-war-plugin</artifactId>
+                <version>3.4.0</version>
+            </plugin>
+            <!-- Встроенный запуск без установки Tomcat: mvn jetty:run (для Tomcat 10.1/11 замените ee8 на ee10) -->
+            <plugin>
+                <groupId>org.eclipse.jetty.ee8</groupId>
+                <artifactId>jetty-ee8-maven-plugin</artifactId>
+                <version>12.0.16</version>
+                <configuration>
+                    <httpConnector><port>8080</port></httpConnector>
+                    <webApp><contextPath>/TSN_JSP_SERVLET_MICRO</contextPath></webApp>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>

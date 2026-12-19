@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Дескриптор развёртывания Servlet 4.0 (Apache Tomcat 9).
+    Для перехода на Tomcat 10.1 / 11 замените xmlns на https://jakarta.ee/xml/ns/jakartaee и version="6.0".
+-->
+<web-app xmlns="http://xmlns.jcp.org/xml/ns/javaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee http://xmlns.jcp.org/xml/ns/javaee/web-app_4_0.xsd"
+         version="4.0">
+    <display-name>TSN_JSP_SERVLET_MICRO</display-name>
+    <!-- Стартовая страница приложения -->
+    <welcome-file-list>
+        <welcome-file>index.jsp</welcome-file>
+    </welcome-file-list>
+</web-app>
